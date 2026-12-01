@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><script>
+  (function(){
+    const parts=location.pathname.split("/").filter(Boolean);
+    const known=new Set(["creator","dashboard","profile","login","register","reset-password","update-password","watch"]);
+    const first=parts[0]||"";
+    const projectSite=location.hostname.endsWith(".github.io")&&first&&!known.has(first)&&!first.endsWith(".html");
+    const base=projectSite?`/${encodeURIComponent(first)}/`:"/";
+    document.write(`<base href="${base}">`);
+  })();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="description" content="CleanStream — чистый эфир без лишнего шума."><title>Страница не найдена — CleanStream</title><link rel="stylesheet" href="./assets/style.css"></head>
+<body><header class="topbar" id="siteHeader">
+  <a class="brand" href="./" aria-label="CleanStream — главная"><span class="brand-mark" aria-hidden="true">C</span><span>CLEANSTREAM <small>LIVE</small></span></a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="./">Обзор</a>
+    <a href="./#creators">Стримеры</a>
+    <a href="./dashboard/">Creator Studio</a>
+  </nav>
+  <div class="top-actions" id="topActions"><a class="small-btn" href="./login/">Войти</a><a class="small-btn primary" href="./register/">Регистрация</a></div>
+  <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Открыть меню" aria-controls="mobileNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="mobile-navigation" id="mobileNavigation" hidden>
+    <nav class="mobile-nav-links" aria-label="Мобильная навигация">
+      <a href="./">Обзор</a>
+      <a href="./#creators">Стримеры</a>
+      <a href="./dashboard/">Creator Studio</a>
+    </nav>
+    <div class="mobile-account-actions" id="mobileTopActions"><a class="small-btn" href="./login/">Войти</a><a class="small-btn primary" href="./register/">Регистрация</a></div>
+    <div class="mobile-nav-note">A premium space for creators and their communities.</div>
+  </div>
+</header>
+<main><div class="form-wrap"><section class="panel"><div class="eyebrow">404</div><h1>Страница не найдена</h1><p class="sub">Возможно, ссылка устарела или страница ещё не опубликована.</p><a href="./"><button class="primary">На главную</button></a></section></div></main>
+<footer class="footer">
+  <a class="footer-brand" href="./">CLEANSTREAM</a>
+  <span class="footer-tagline">A premium space for creators and their communities.</span>
+  <nav class="footer-links" aria-label="Ссылки в подвале"><a href="./#creators">Стримеры</a><a href="./profile/">Аккаунт</a></nav>
+  <span class="footer-copy">© CleanStream</span>
+</footer>
+<script>
+  const menuButton=document.getElementById("mobileMenuButton");
+  const menu=document.getElementById("mobileNavigation");
+  const closeMenu=()=>{menu.hidden=true;menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Открыть меню");menuButton.classList.remove("is-open");};
+  menuButton.addEventListener("click",()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute("aria-expanded",String(opening));menuButton.setAttribute("aria-label",opening?"Закрыть меню":"Открыть меню");menuButton.classList.toggle("is-open",opening);});
+  menu.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
+</script></body></html>
